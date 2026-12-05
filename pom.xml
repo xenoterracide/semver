@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
+<<<<<<< before updating
 SPDX-FileCopyrightText: Copyright © 2024-2026 Caleb Cushing
+=======
+SPDX-FileCopyrightText: 2014-2026 Caleb Cushing
+>>>>>>> after updating
 
 SPDX-License-Identifier: CC0-1.0
 -->
@@ -42,6 +46,7 @@ SPDX-License-Identifier: CC0-1.0
     <commons-lang3.version>3.22.0</commons-lang3.version>
     <guava.version>33.8.0-jre</guava.version>
     <jspecify.version>1.0.1</jspecify.version>
+<<<<<<< before updating
     <semver4j.version>6.1.0</semver4j.version>
     <errorprone.annotations.version>2.53.0</errorprone.annotations.version>
     <errorprone.core.version>2.53.0</errorprone.core.version>
@@ -50,23 +55,41 @@ SPDX-License-Identifier: CC0-1.0
     <picocli.version>4.7.7</picocli.version>
 
     <!-- Plugin versions -->
+=======
+    <errorprone.annotations.version>2.50.0</errorprone.annotations.version>
+    <jsr305.version>3.0.2</jsr305.version>
+    <checker-qual.version>3.53.0</checker-qual.version>
+    <logback-classic.version>1.6.8</logback-classic.version>
+    <errorprone.core.version>2.50.0</errorprone.core.version>
+    <nullaway.version>0.14.1</nullaway.version>
+>>>>>>> after updating
     <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
     <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
     <maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+<<<<<<< before updating
     <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
     <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
     <build-helper-maven-plugin.version>3.9.0</build-helper-maven-plugin.version>
+=======
+    <maven-surefire-plugin.version>3.6.0</maven-surefire-plugin.version>
+    <maven-failsafe-plugin.version>3.6.0</maven-failsafe-plugin.version>
+    <maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
+>>>>>>> after updating
     <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
     <checkstyle.version>14.5.0</checkstyle.version>
     <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
     <spotbugs.version>4.10.5</spotbugs.version>
     <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
     <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
+<<<<<<< before updating
     <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
     <versions-maven-plugin.version>2.25.3</versions-maven-plugin.version>
 
     <!-- Test versions -->
+=======
+    <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
+>>>>>>> after updating
     <junit.version>6.1.3</junit.version>
     <assertj.version>3.27.7</assertj.version>
     <maven-artifact.version>3.10.2</maven-artifact.version>
@@ -146,6 +169,25 @@ SPDX-License-Identifier: CC0-1.0
         <groupId>com.google.errorprone</groupId>
         <artifactId>error_prone_annotations</artifactId>
         <version>${errorprone.annotations.version}</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.google.code.findbugs</groupId>
+        <artifactId>jsr305</artifactId>
+        <version>${jsr305.version}</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.checkerframework</groupId>
+        <artifactId>checker-qual</artifactId>
+        <version>${checker-qual.version}</version>
+        <scope>provided</scope>
+      </dependency>
+      <dependency>
+        <groupId>ch.qos.logback</groupId>
+        <artifactId>logback-classic</artifactId>
+        <version>${logback-classic.version}</version>
+        <scope>provided</scope>
       </dependency>
 
       <!-- Test dependencies -->
@@ -191,19 +233,6 @@ SPDX-License-Identifier: CC0-1.0
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-jar-plugin</artifactId>
           <version>${maven-jar-plugin.version}</version>
-          <executions>
-            <execution>
-              <id>test-fixtures-jar</id>
-              <phase>package</phase>
-              <goals>
-                <goal>jar</goal>
-              </goals>
-              <configuration>
-                <classifier>test-fixtures</classifier>
-                <classesDirectory>${project.build.directory}/test-fixtures-classes</classesDirectory>
-              </configuration>
-            </execution>
-          </executions>
         </plugin>
 
         <plugin>
@@ -308,16 +337,13 @@ SPDX-License-Identifier: CC0-1.0
               <include>**/*Test.java</include>
               <include>**/*IT.java</include>
             </includes>
-            <additionalClasspathElements>
-              <additionalClasspathElement>${project.build.directory}/test-fixtures-classes</additionalClasspathElement>
-            </additionalClasspathElements>
           </configuration>
         </plugin>
 
         <plugin>
-          <groupId>org.codehaus.mojo</groupId>
-          <artifactId>build-helper-maven-plugin</artifactId>
-          <version>${build-helper-maven-plugin.version}</version>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-enforcer-plugin</artifactId>
+          <version>${maven-enforcer-plugin.version}</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
@@ -412,29 +438,43 @@ SPDX-License-Identifier: CC0-1.0
           <artifactId>maven-source-plugin</artifactId>
           <version>${maven-source-plugin.version}</version>
         </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>${maven-dependency-plugin.version}</version>
+        </plugin>
       </plugins>
     </pluginManagement>
 
     <plugins>
       <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>build-helper-maven-plugin</artifactId>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
         <executions>
           <execution>
-            <id>stage-test-fixtures</id>
-            <phase>generate-test-resources</phase>
+            <id>enforce</id>
+            <phase>validate</phase>
             <goals>
-              <goal>add-test-resource</goal>
+              <goal>enforce</goal>
             </goals>
             <configuration>
-              <resources>
-                <resource>
-                  <directory>${project.build.directory}/test-fixtures-classes</directory>
+              <rules>
+                <bannedDependencies>
                   <excludes>
-                    <exclude>**/module-info.class</exclude>
+                    <exclude>org.slf4j:slf4j-nop</exclude>
+                    <exclude>junit:junit</exclude>
+                    <exclude>com.google.code.findbugs:jsr305:*:*:runtime</exclude>
+                    <exclude>com.google.errorprone:error_prone_annotations:*:*:runtime</exclude>
+                    <exclude>org.checkerframework:checker-qual:*:*:runtime</exclude>
+                    <exclude>ch.qos.logback:logback-classic:*:*:runtime</exclude>
                   </excludes>
-                </resource>
-              </resources>
+                  <searchTransitive>true</searchTransitive>
+                </bannedDependencies>
+                <dependencyConvergence />
+                <requireReleaseDeps>
+                  <failWhenParentIsSnapshot>false</failWhenParentIsSnapshot>
+                </requireReleaseDeps>
+              </rules>
             </configuration>
           </execution>
         </executions>
@@ -444,19 +484,24 @@ SPDX-License-Identifier: CC0-1.0
         <artifactId>maven-compiler-plugin</artifactId>
         <executions>
           <execution>
-            <id>test-fixtures-compile</id>
-            <phase>generate-test-sources</phase>
+            <id>test-whitebox-compile</id>
+            <phase>test-compile</phase>
             <goals>
               <goal>testCompile</goal>
             </goals>
             <configuration>
+<<<<<<< before updating
               <release>25</release>
               <outputDirectory>${project.build.directory}/test-fixtures-classes</outputDirectory>
               <generatedTestSourcesDirectory>
                 ${project.build.directory}/generated-test-sources/test-fixtures-annotations
               </generatedTestSourcesDirectory>
+=======
+              <outputDirectory>${project.build.directory}/test-whitebox-classes</outputDirectory>
+              <generatedTestSourcesDirectory>${project.build.directory}/generated-test-sources/test-whitebox-annotations</generatedTestSourcesDirectory>
+>>>>>>> after updating
               <compileSourceRoots>
-                <compileSourceRoot>${project.basedir}/src/testFixtures/java</compileSourceRoot>
+                <compileSourceRoot>${project.basedir}/src/test-whitebox/java</compileSourceRoot>
               </compileSourceRoots>
             </configuration>
           </execution>
@@ -489,6 +534,26 @@ SPDX-License-Identifier: CC0-1.0
               <goal>integration-test</goal>
               <goal>verify</goal>
             </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>test-whitebox</id>
+            <phase>test</phase>
+            <goals>
+              <goal>test</goal>
+            </goals>
+            <configuration>
+              <useModulePath>false</useModulePath>
+              <testClassesDirectory>${project.build.directory}/test-whitebox-classes</testClassesDirectory>
+              <includes>
+                <include>**/*Test.java</include>
+              </includes>
+            </configuration>
           </execution>
         </executions>
       </plugin>
@@ -581,6 +646,19 @@ SPDX-License-Identifier: CC0-1.0
             </configuration>
           </execution>
           <execution>
+            <id>checkstyle-test-whitebox</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <configLocation>${maven.multiModuleProjectDirectory}/.config/checkstyle/test.xml</configLocation>
+              <sourceDirectories>
+                <sourceDirectory>${project.basedir}/src/test-whitebox/java</sourceDirectory>
+              </sourceDirectories>
+            </configuration>
+          </execution>
+          <execution>
             <id>checkstyle-testFixtures</id>
             <phase>verify</phase>
             <goals>
@@ -606,6 +684,29 @@ SPDX-License-Identifier: CC0-1.0
               <sourceDirectories>
                 <sourceDirectory>${project.basedir}/src/testIntegration/java</sourceDirectory>
               </sourceDirectories>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>analyze-dependencies</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>analyze-only</goal>
+            </goals>
+            <configuration>
+              <failOnWarning>true</failOnWarning>
+              <!-- bytecode analysis cannot see the engine's runtime SPI,
+                and the skeleton has no parameterized test; extend this list
+                with combine.children="append" or the baked seed is lost -->
+              <ignoredUnusedDeclaredDependencies>
+                <ignoredUnusedDeclaredDependency>org.junit.jupiter:junit-jupiter-params</ignoredUnusedDeclaredDependency>
+                <ignoredUnusedDeclaredDependency>org.junit.jupiter:junit-jupiter-engine</ignoredUnusedDeclaredDependency>
+              </ignoredUnusedDeclaredDependencies>
             </configuration>
           </execution>
         </executions>
