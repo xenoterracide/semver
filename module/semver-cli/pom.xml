@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
-SPDX-FileCopyrightText: Copyright © 2024-2026 Caleb Cushing
+SPDX-FileCopyrightText: 2024-2026 Caleb Cushing
 
 SPDX-License-Identifier: CC0-1.0
 -->
@@ -32,12 +32,21 @@ SPDX-License-Identifier: CC0-1.0
       <artifactId>semver-calculator</artifactId>
     </dependency>
     <dependency>
+      <groupId>org.semver4j</groupId>
+      <artifactId>semver4j</artifactId>
+    </dependency>
+    <dependency>
       <groupId>info.picocli</groupId>
       <artifactId>picocli</artifactId>
     </dependency>
     <dependency>
       <groupId>org.jspecify</groupId>
       <artifactId>jspecify</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.jgit</groupId>
+      <artifactId>org.eclipse.jgit</artifactId>
+      <optional>true</optional>
     </dependency>
     <dependency>
       <groupId>org.slf4j</groupId>
@@ -111,6 +120,21 @@ SPDX-License-Identifier: CC0-1.0
             </goals>
             <configuration>
               <outputDirectory>${project.build.directory}/lib</outputDirectory>
+            </configuration>
+          </execution>
+          <execution>
+            <id>analyze-dependencies</id>
+            <configuration>
+              <!-- bytecode analysis cannot see module-info requires;
+                jgit is compile-scoped for the module path but only tests
+                reference it, and slf4j-api is required by the descriptor
+                for runtime logging invisible to bytecode -->
+              <ignoredNonTestScopedDependencies>
+                <ignoredNonTestScopedDependency>org.eclipse.jgit:org.eclipse.jgit</ignoredNonTestScopedDependency>
+              </ignoredNonTestScopedDependencies>
+              <ignoredUnusedDeclaredDependencies combine.children="append">
+                <ignoredUnusedDeclaredDependency>org.slf4j:slf4j-api</ignoredUnusedDeclaredDependency>
+              </ignoredUnusedDeclaredDependencies>
             </configuration>
           </execution>
         </executions>

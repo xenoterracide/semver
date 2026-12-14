@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
-SPDX-FileCopyrightText: Copyright © 2024-2026 Caleb Cushing
+SPDX-FileCopyrightText: 2024-2026 Caleb Cushing
 
 SPDX-License-Identifier: CC0-1.0
 -->
@@ -107,6 +107,23 @@ SPDX-License-Identifier: CC0-1.0
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>analyze-dependencies</id>
+            <configuration>
+              <!-- bytecode analysis cannot see module-info requires static;
+                jgit is compile-scoped for the module path, but only tests
+                reference it -->
+              <ignoredNonTestScopedDependencies>
+                <ignoredNonTestScopedDependency>org.eclipse.jgit:org.eclipse.jgit</ignoredNonTestScopedDependency>
+              </ignoredNonTestScopedDependencies>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
