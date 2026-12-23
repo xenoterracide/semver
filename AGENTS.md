@@ -28,6 +28,8 @@ Read these files instead of trusting a copy of their contents here.
 | License headers           | `REUSE.toml`, `.lintstagedrc.cjs`  |
 | Git hooks                 | `.config/git/hooks`                |
 | Template answers          | `.copier-answers.yml`              |
+| Agent project config      | `.config/agent/project.yaml`       |
+| Design decisions          | `docs/superpowers/specs/`          |
 
 ## Build and Test
 
@@ -121,8 +123,9 @@ through copier. Refresh it with:
 uvx copier update --trust
 ```
 
-Conflicts land as `.rej` files. Resolve them by hand. Renovate opens an
-update PR whenever the template tags a release.
+Conflicts land as `.rej` files. Resolve them by hand after reading
+`docs/superpowers/specs/2026-11-05-update-contract-design.md`. Renovate opens
+an update PR whenever the template tags a release.
 
 Staged workflows live in `staged/.github/workflows/`. The active copies in
 `.github/workflows/` are consumer-owned. Copy them with credentials that
