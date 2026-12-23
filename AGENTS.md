@@ -14,7 +14,6 @@ Java library for semantic version calculation from Git metadata. Three modules:
 
 ## Source of Truth
 
-<<<<<<< before updating
 Read these files instead of trusting a copy of their contents here.
 
 | For                       | See                                |
@@ -29,6 +28,8 @@ Read these files instead of trusting a copy of their contents here.
 | License headers           | `REUSE.toml`, `.lintstagedrc.cjs`  |
 | Git hooks                 | `.config/git/hooks`                |
 | Template answers          | `.copier-answers.yml`              |
+| Agent project config      | `.config/agent/project.yaml`       |
+| Design decisions          | `docs/superpowers/specs/`          |
 
 ## Build and Test
 
@@ -71,16 +72,6 @@ Exports `com.xenoterracide.semver`:
 Strategies in the `internal` package are selected by tag relationship
 (`ON_EXACT_TAG`, `AFTER_TAG`, `NO_TAG`) and branch type (`HEAD_BRANCH`,
 `TOPIC_BRANCH`):
-=======
-- Template: `copier.yaml` in [xenoterracide/base-template](https://github.com/xenoterracide/base-template)
-- Answers: `.copier-answers.yml` in this repo
-- Agent project config: `.config/agent/project.yaml` — tracker facts for agent workflows.
-- Design decisions: `docs/superpowers/specs/` — read
-  `2026-11-05-update-contract-design.md` before resolving `.rej` conflicts.
-- Updates: `uvx copier update --trust` refreshes from template
-- Hooks heal the toolchain: `.envrc`, `contribute`, and the post hooks call
-  `.config/git/hooks/heal.sh`. A failed heal never breaks a checkout.
->>>>>>> after updating
 
 - `OnExactTagHeadStrategy`, `OnExactTagTopicStrategy`
 - `AfterTagHeadStrategy`, `AfterTagTopicStrategy`
@@ -132,8 +123,9 @@ through copier. Refresh it with:
 uvx copier update --trust
 ```
 
-Conflicts land as `.rej` files. Resolve them by hand. Renovate opens an
-update PR whenever the template tags a release.
+Conflicts land as `.rej` files. Resolve them by hand after reading
+`docs/superpowers/specs/2026-11-05-update-contract-design.md`. Renovate opens
+an update PR whenever the template tags a release.
 
 Staged workflows live in `staged/.github/workflows/`. The active copies in
 `.github/workflows/` are consumer-owned. Copy them with credentials that
